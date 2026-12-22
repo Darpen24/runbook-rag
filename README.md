@@ -12,7 +12,7 @@ A reference implementation for IT teams that want answers from their own runbook
 - **Local index:** document chunks and vectors are stored as files on your own machine. With an external AI or embedding provider, text is still sent to that provider
 - **Built-in retrieval test,** so you can measure how often it finds the right document
 
-**Status:** runs offline on six made-up documents with simple stand-ins for the AI and embedding models. It has not been deployed for a client or tested with live models yet. See [known gaps](#known-gaps) and the [design notes](docs/design-notes.md).
+**Status:** runs offline on eight made-up documents with simple stand-ins for the AI and embedding models. It has not been deployed for a client or tested with live models yet. See [known gaps](#known-gaps) and the [design notes](docs/design-notes.md).
 
 ## Quick start
 
@@ -64,16 +64,17 @@ The bundled demo data and prompts live in `src/runbook_rag/resources/`. Root `da
 
 | Metric | Result |
 |---|---|
-| Answerable questions | 12 |
+| Answerable questions | 15 |
 | Hit rate at 3 | 1.000 |
-| Mean reciprocal rank | 0.958 |
-| Out of scope refusals | 2 / 2 |
-| Tests | 8 passed |
+| Mean reciprocal rank | 0.956 |
+| Out of scope refusals | 4 / 4 |
+| Tests | 18 passed |
 
 ## Known gaps
 
 - **Matches words, not meaning, offline.** "My computer is being replaced, where does the old one go?" is refused even though a laptop returns document exists. Real embeddings should handle this better, but that is untested.
-- **English only offline.** German questions do not match the English demo documents.
+- **No translation offline.** German questions find German documents, but not English ones. Embeddings that cover several languages should fix this, but that is untested.
+- **Prompt injection is only filtered.** Common attempts are refused before the AI model is called and the prompt tells the model to ignore the rest. Unusual wording can still get through.
 - **One real embedding provider.** Only OpenAI embeddings are supported so far, so a fully local setup needs a small code change.
 - **Markdown files only.** There is no Confluence, SharePoint or PDF import.
 - **No access control.** Everyone who can run it can search every indexed document.

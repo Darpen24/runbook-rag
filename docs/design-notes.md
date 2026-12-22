@@ -49,11 +49,11 @@ embedding models.
 
 ## Results on the demo data
 
-With the default offline settings, on 12 answerable and 2 out of scope questions:
-hit rate at 3 is 1.0, MRR is 0.958, and both out of scope questions are refused.
+With the default offline settings, on 15 answerable and 4 out of scope questions:
+hit rate at 3 is 1.0, MRR is 0.956, and all out of scope questions are refused.
 
 Treat these numbers as a smoke test, not as a quality claim. The question set is tiny,
-I wrote it together with the six documents, and the questions share many words with the
+I wrote it together with the eight documents, and the questions share many words with the
 text. A real evaluation needs more documents, questions written by other people and
 paraphrased questions.
 
