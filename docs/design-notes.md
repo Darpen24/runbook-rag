@@ -4,8 +4,8 @@ A small retrieval augmented generation (RAG) pipeline over markdown runbooks. It
 documents, splits them into overlapping chunks, embeds them, stores them in a FAISS index,
 retrieves the best chunks for a question and answers with numbered source citations.
 
-I built it as a compact example of the full RAG loop, including a way to measure retrieval.
-It is a learning project, not a deployed system.
+It is a compact reference implementation of the full RAG loop, including a way to measure
+retrieval. It has not been deployed for a client.
 
 ## How it works
 
