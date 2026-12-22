@@ -16,11 +16,14 @@ STOPWORDS = {
     "the", "a", "an", "is", "are", "to", "of", "and", "or", "in", "on", "for", "my", "i", "it",
     "with", "from", "this", "that", "have", "has", "can", "do", "does", "me", "we", "be", "how",
     "what", "when", "which", "if", "at", "by", "as", "you", "your", "should", "will", "must",
+    "der", "die", "das", "den", "dem", "ein", "eine", "einen", "einem", "einer", "ist", "sind", "und",
+    "oder", "ich", "mich", "mir", "mein", "meine", "sie", "ihr", "ihre", "nicht", "im", "zu", "zum", "zur",
+    "von", "vom", "mit", "auf", "für", "es", "wir", "wie", "was", "wann", "wenn", "so", "nach", "kann",
 }
 
 
 def _terms(text: str) -> list[str]:
-    words = [w for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in STOPWORDS and len(w) > 1]
+    words = [w for w in re.findall(r"[^\W_]+", text.lower()) if w not in STOPWORDS and len(w) > 1]
     return words + [f"{a}_{b}" for a, b in zip(words, words[1:])]
 
 
