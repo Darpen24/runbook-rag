@@ -6,7 +6,13 @@
 
 Retrieval-augmented runbook search with FAISS, cited answers and retrieval evaluation.
 
-This portfolio project demonstrates markdown runbooks → overlapping chunks → embeddings → faiss → cited answers. A reproducible offline demo and synthetic fixtures let reviewers inspect the behavior without credentials. See [design notes](docs/design-notes.md) for implementation details, evaluation methodology and limitations.
+A reference implementation for IT teams that want answers from their own runbooks. Ask a question and it finds the relevant passages, answers from them and lists its sources. When nothing in the documents is close enough, it says so and does not call the AI model.
+
+- **Sources on every answer,** so staff can check where it came from
+- **Local index:** document chunks and vectors are stored as files on your own machine. With an external AI or embedding provider, text is still sent to that provider
+- **Built-in retrieval test,** so you can measure how often it finds the right document
+
+**Status:** runs offline on six made-up documents with simple stand-ins for the AI and embedding models. It has not been deployed for a client or tested with live models yet. See [known gaps](#known-gaps) and the [design notes](docs/design-notes.md).
 
 ## Quick start
 
@@ -64,6 +70,14 @@ The bundled demo data and prompts live in `src/runbook_rag/resources/`. Root `da
 | Out of scope refusals | 2 / 2 |
 | Tests | 8 passed |
 
+## Known gaps
+
+- **Matches words, not meaning, offline.** "My computer is being replaced, where does the old one go?" is refused even though a laptop returns document exists. Real embeddings should handle this better, but that is untested.
+- **English only offline.** German questions do not match the English demo documents.
+- **One real embedding provider.** Only OpenAI embeddings are supported so far, so a fully local setup needs a small code change.
+- **Markdown files only.** There is no Confluence, SharePoint or PDF import.
+- **No access control.** Everyone who can run it can search every indexed document.
+
 ## Configuration and scope
 
 Defaults run offline using a deterministic stub, which is not a language model. Copy `.env.example` to `.env` in the working directory to configure a provider. Existing environment variables take precedence. Install a provider extra with `pip install -e ".[openai]"` or `pip install -e ".[anthropic]"`. Live providers were not validated and require your own credentials.
@@ -80,4 +94,9 @@ python -m pytest -q
 python -m build
 ```
 
-See [contributing](CONTRIBUTING.md), [security](SECURITY.md), and [changes added during repository preparation](ADDITIONS.md). Licensed under [MIT](LICENSE).
+## Related repositories
+
+- [incident-triage-agent](https://github.com/Darpen24/incident-triage-agent): sorts tickets and drafts replies from runbooks
+- [service-ops-data-platform](https://github.com/Darpen24/service-ops-data-platform): ticket, SLA and team reporting tables
+
+See [contributing](CONTRIBUTING.md) and [security](SECURITY.md). Licensed under [MIT](LICENSE).
