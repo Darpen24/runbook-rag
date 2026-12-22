@@ -40,12 +40,16 @@ def build_index(settings: Settings) -> FaissIndex:
     if not documents:
         raise FileNotFoundError(f"No markdown files found in {settings.doc_dir}")
     chunks = chunk_documents(documents, settings.chunk_size, settings.chunk_overlap)
-    embeddings = build_embeddings(settings.embeddings_provider, settings.embeddings_model)
+    embeddings = build_embeddings(
+        settings.embeddings_provider, settings.embeddings_model, settings.embeddings_base_url
+    )
     index = FaissIndex.build(chunks, embeddings)
     index.save(settings.index_dir)
     return index
 
 
 def load_index(settings: Settings) -> FaissIndex:
-    embeddings = build_embeddings(settings.embeddings_provider, settings.embeddings_model)
+    embeddings = build_embeddings(
+        settings.embeddings_provider, settings.embeddings_model, settings.embeddings_base_url
+    )
     return FaissIndex.load(settings.index_dir, embeddings)

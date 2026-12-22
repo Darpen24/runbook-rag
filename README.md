@@ -62,20 +62,47 @@ The bundled demo data and prompts live in `src/runbook_rag/resources/`. Root `da
 
 ## Verified offline results
 
-| Metric | Result |
-|---|---|
-| Answerable questions | 15 |
-| Hit rate at 3 | 1.000 |
-| Mean reciprocal rank | 0.956 |
-| Out of scope refusals | 4 / 4 |
-| Tests | 18 passed |
+These use word hashing, not a real embedding model.
+
+| Metric | Main set | Blind set |
+|---|---|---|
+| Answerable questions | 15 | 12 |
+| Right document in the top 3 | 15 / 15 | 9 / 12 |
+| Mean reciprocal rank | 0.956 | 0.611 |
+| Answerable but refused, because the match is too weak | 2 / 15 | 8 / 12 |
+| Out of scope questions refused | 4 / 4 | 3 / 4 |
+
+The main set shares many words with the documents. The blind set is reworded, partly German, and is not used to choose settings. All 22 tests pass.
+
+## Run it with local models
+
+With [Ollama](https://ollama.com) no text leaves your machine:
+
+```bash
+ollama pull qwen3:8b
+ollama pull qwen3-embedding:0.6b
+python -m pip install -e ".[openai]"
+```
+
+Copy the Ollama block from `.env.example` to `.env`, then:
+
+```bash
+python -m runbook_rag ingest
+python -m runbook_rag eval
+python -m runbook_rag eval --blind
+```
+
+`eval` suggests a `MIN_SIMILARITY` for your embedding model. Run `ingest` again after changing the embedding model.
+
+`LLM_BASE_URL` and `EMBEDDINGS_BASE_URL` work with any server that has an OpenAI-compatible API, so an EU host is a settings change. Your `OPENAI_API_KEY` is not sent to those servers. Use `LLM_API_KEY` and `EMBEDDINGS_API_KEY` instead.
+
+This path is tested against a small stand-in server. Scores with real models have not been measured yet.
 
 ## Known gaps
 
 - **Matches words, not meaning, offline.** "My computer is being replaced, where does the old one go?" is refused even though a laptop returns document exists. Real embeddings should handle this better, but that is untested.
 - **No translation offline.** German questions find German documents, but not English ones. Embeddings that cover several languages should fix this, but that is untested.
 - **Prompt injection is only filtered.** Common attempts are refused before the AI model is called and the prompt tells the model to ignore the rest. Unusual wording can still get through.
-- **One real embedding provider.** Only OpenAI embeddings are supported so far, so a fully local setup needs a small code change.
 - **Markdown files only.** There is no Confluence, SharePoint or PDF import.
 - **No access control.** Everyone who can run it can search every indexed document.
 
