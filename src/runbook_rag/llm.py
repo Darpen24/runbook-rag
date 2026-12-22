@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import re
 
 from langchain_core.language_models.chat_models import BaseChatModel
@@ -36,7 +37,12 @@ class ExtractiveStubModel(BaseChatModel):
         return ChatResult(generations=[ChatGeneration(message=AIMessage(content=content))])
 
 
-def build_llm(provider: str, model: str | None) -> Runnable:
+def build_llm(
+    provider: str,
+    model: str | None,
+    base_url: str | None = None,
+    reasoning_effort: str | None = None,
+) -> Runnable:
     provider = provider.lower()
     if provider == "stub":
         return ExtractiveStubModel()
@@ -44,4 +50,10 @@ def build_llm(provider: str, model: str | None) -> Runnable:
         raise ValueError(f"Set LLM_MODEL for provider '{provider}'.")
     from langchain.chat_models import init_chat_model  # needs the provider package
 
-    return init_chat_model(model, model_provider=provider, temperature=0)
+    options = {}
+    if base_url:
+        # The key is only sent to the server you named. Ollama ignores its value.
+        options = {"base_url": base_url, "api_key": os.getenv("LLM_API_KEY") or "ollama"}
+    if reasoning_effort:
+        options["reasoning_effort"] = reasoning_effort
+    return init_chat_model(model, model_provider=provider, temperature=0, **options)

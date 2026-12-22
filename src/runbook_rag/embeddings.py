@@ -7,6 +7,7 @@ worse than they would with a real embedding model. Use it for tests and demos.
 from __future__ import annotations
 
 import hashlib
+import os
 import re
 
 import numpy as np
@@ -50,7 +51,33 @@ class HashingEmbeddings(Embeddings):
         return self._vector(text)
 
 
-def build_embeddings(provider: str, model: str | None = None) -> Embeddings:
+# Some models expect a short label in front of each text and score poorly without it.
+# The first value goes before questions, the second before documents.
+_PREFIXES = {
+    "nomic-embed-text": ("search_query: ", "search_document: "),
+    "qwen3-embedding": (
+        "Instruct: Given an IT support question, retrieve the guide that answers it\nQuery: ",
+        "",
+    ),
+}
+
+
+class PrefixedEmbeddings(Embeddings):
+    """Adds the labels a model expects before passing the text on."""
+
+    def __init__(self, inner: Embeddings, query_prefix: str, document_prefix: str):
+        self.inner = inner
+        self.query_prefix = query_prefix
+        self.document_prefix = document_prefix
+
+    def embed_documents(self, texts: list[str]) -> list[list[float]]:
+        return self.inner.embed_documents([self.document_prefix + t for t in texts])
+
+    def embed_query(self, text: str) -> list[float]:
+        return self.inner.embed_query(self.query_prefix + text)
+
+
+def build_embeddings(provider: str, model: str | None = None, base_url: str | None = None) -> Embeddings:
     provider = provider.lower()
     if provider == "hashing":
         return HashingEmbeddings()
@@ -59,5 +86,18 @@ def build_embeddings(provider: str, model: str | None = None) -> Embeddings:
             raise ValueError("Set EMBEDDINGS_MODEL for the openai provider.")
         from langchain_openai import OpenAIEmbeddings  # needs langchain-openai
 
-        return OpenAIEmbeddings(model=model)
+        options = {}
+        if base_url:
+            # Ollama and similar servers accept plain text only, not the token lists that the
+            # client sends by default.
+            options = {
+                "base_url": base_url,
+                "api_key": os.getenv("EMBEDDINGS_API_KEY") or "ollama",
+                "check_embedding_ctx_length": False,
+            }
+        embeddings = OpenAIEmbeddings(model=model, **options)
+        for name, prefixes in _PREFIXES.items():
+            if model.split("/")[-1].startswith(name):
+                return PrefixedEmbeddings(embeddings, *prefixes)
+        return embeddings
     raise ValueError(f"Unknown embeddings provider: {provider}")

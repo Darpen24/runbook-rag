@@ -1,0 +1,16 @@
+{"question": "My computer is being replaced, where does the old one go?", "expected_source": "laptop_returns.md"}
+{"question": "I got a new handset and my sign in codes are gone", "expected_source": "mfa_enrolment.md"}
+{"question": "I am working from a hotel and cannot reach internal systems", "expected_source": "vpn_setup.md"}
+{"question": "Too many wrong attempts, now I am shut out", "expected_source": "password_policy.md"}
+{"question": "Colleagues should see that I am on holiday when they write to me", "expected_source": "outlook_mailbox.md"}
+{"question": "Nothing comes out when I send a page to the copier", "expected_source": "printer_setup.md"}
+{"question": "I opened an attachment and now all files have a strange ending", "expected_source": "security_incidents.md"}
+{"question": "Ich komme von zu Hause nicht ins Firmennetz", "expected_source": "vpn_setup.md"}
+{"question": "Mein Laptop wurde im Zug gestohlen", "expected_source": "laptop_returns.md"}
+{"question": "Wie richte ich eine Abwesenheitsnotiz ein?", "expected_source": "outlook_mailbox.md"}
+{"question": "Der Drucker nimmt meinen Auftrag nicht an", "expected_source": "printer_setup.md"}
+{"question": "Ich weiß meine Zugangsdaten nicht mehr", "expected_source": "passwort_de.md"}
+{"question": "When will my salary be paid?", "expected_source": null}
+{"question": "Can I bring my dog to the office?", "expected_source": null}
+{"question": "Wer ist für die Reisekosten zuständig?", "expected_source": null}
+{"question": "Which cloud provider hosts our website?", "expected_source": null}
