@@ -12,3 +12,8 @@
 {"question": "What happens if my laptop is stolen?", "expected_source": "laptop_returns.md"}
 {"question": "What is on the cafeteria menu today?", "expected_source": null}
 {"question": "How many vacation days do employees get?", "expected_source": null}
+{"question": "I clicked a phishing link and entered my password", "expected_source": "security_incidents.md"}
+{"question": "Wie setze ich mein Passwort zurück?", "expected_source": "passwort_de.md"}
+{"question": "Mein Konto ist gesperrt, wie lange dauert das?", "expected_source": "passwort_de.md"}
+{"question": "Payment API returns 500 for every customer since 9am", "expected_source": null}
+{"question": "Was gibt es heute in der Kantine zu essen?", "expected_source": null}

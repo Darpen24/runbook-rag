@@ -22,7 +22,7 @@ def index(settings):
 def test_documents_are_loaded_and_chunked(settings):
     documents = load_documents(settings.doc_dir)
     chunks = chunk_documents(documents, size=300, overlap=50)
-    assert len(documents) == 6
+    assert len(documents) == 8
     assert len(chunks) > len(documents)
     assert all(len(c.page_content) <= 300 for c in chunks)
     assert chunks[0].metadata["chunk_id"].endswith("#1")
@@ -71,5 +71,5 @@ def test_index_can_be_saved_and_loaded(index, tmp_path):
 
 def test_eval_reports_metrics(settings, index):
     report = run_eval(settings, verbose=False)
-    assert report["answerable_questions"] == 12
+    assert report["answerable_questions"] == 15
     assert 0 <= report["mrr"] <= 1
